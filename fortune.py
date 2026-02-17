@@ -32,18 +32,51 @@ FORTUNES = [
     "Sometimes when I'm programming, my code doesn't work and I don't know why. Then I write more code to find out why it doesn't work, and STILL doesn't work, and I STILL don't know why. It's a great way to build character. — Anonymous",
 ]
 
+JOKES = [
+    "Why do programmers prefer dark mode? Because light attracts bugs. 🐛",
+    "A SQL query walks into a bar, walks up to two tables and asks... 'Can I join you?' 🍺",
+    "Why was the JavaScript developer sad? Because he didn't Node how to Express himself. 😢",
+    "There are only 10 types of people in the world: those who understand binary and those who don't. 🔢",
+    "A programmer's wife tells him: 'Go to the store and get a loaf of bread. If they have eggs, get a dozen.' He comes home with 12 loaves of bread. 🍞",
+    "Why do Python developers wear glasses? Because they can't C# (see sharp)! 👓",
+    "A QA engineer walks into a bar. Orders a beer. Orders a beer. Orders a beer. Orders a beer. Orders a beer. Orders a beer. Orders a beer. Orders a zero. 🍺",
+    "Debugging: The art of removing bugs from your code. Also, the art of inserting new bugs that you'll find later.",
+    "Why did the developer go broke? Because he used up all his cache. 💸",
+    "I told my computer I needed a break, and now it won't stop sending me birthday messages. 🎂",
+    "A PHP developer walks into a bar and orders 1.0000001 beers. The bartender looks confused. 🍺",
+    "Git happens. Deal with it. Or revert. Your choice. 🔄",
+    "Why do Java developers wear glasses? Because they can't distinguish between their cup and their IDE. ☕",
+    "In order to understand recursion, you must first understand recursion. 🔄",
+    "A regex walks into a bar, sees a bracket, and leaves. (Just kidding, regex can't count.) 📝",
+]
+
 def main():
     print("\n🔮 Welcome to the Mini Fortune Teller! 🔮\n")
     
-    if len(sys.argv) > 1 and sys.argv[1] == "--all":
-        print("📜 All the wisdom:\n")
-        for i, fortune in enumerate(FORTUNES, 1):
-            print(f"  {i}. {fortune}\n")
+    if len(sys.argv) > 1:
+        if sys.argv[1] == "--all":
+            print("📜 All the wisdom:\n")
+            for i, fortune in enumerate(FORTUNES, 1):
+                print(f"  {i}. {fortune}\n")
+        elif sys.argv[1] == "--jokes":
+            print("😂 Programmer Jokes:\n")
+            for i, joke in enumerate(JOKES, 1):
+                print(f"  {i}. {joke}\n")
+        elif sys.argv[1] == "--help":
+            print("Usage: python fortune.py [option]\n")
+            print("Options:")
+            print("  (no args)   - Get a random fortune")
+            print("  --all       - See all fortunes")
+            print("  --jokes     - Get a random programmer joke")
+            print("  --help      - Show this help message\n")
+        else:
+            print(f"Unknown option: {sys.argv[1]}")
+            print("Run with --help for usage info.\n")
     else:
         fortune = random.choice(FORTUNES)
         print(f"🎯 Your fortune:\n")
         print(f"  {fortune}\n")
-        print("  Run with --all to see all fortunes!\n")
+        print("  Run with --help for more options!\n")
 
 if __name__ == "__main__":
     main()

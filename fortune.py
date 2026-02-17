@@ -50,6 +50,24 @@ JOKES = [
     "A regex walks into a bar, sees a bracket, and leaves. (Just kidding, regex can't count.) 📝",
 ]
 
+QUOTES = [
+    "The most disastrous thing that you can ever learn is your first programming language. — Alan Kay",
+    "Any fool can write code that a computer can understand. Good programmers write code that humans can understand. — Martin Fowler",
+    "First, solve the problem. Then, write the code. — John Johnson",
+    "Make it work, make it right, make it fast. — Kent Beck",
+    "Simplicity is the soul of efficiency. — Austin Freeman",
+    "Talk is cheap. Show me the code. — Linus Torvalds",
+    "Code is like humor. When you have to explain it, it's bad. — Cory House",
+    "Programming isn't about what you know; it's about what you can figure out. — Chris Pine",
+    "Debugging is twice as hard as writing the code in the first place. — Brian Kernighan",
+    "The only way to learn a new programming language is by writing programs in it. — Dennis Ritchie",
+    "Experience is the name everyone gives to their mistakes. — Oscar Wilde",
+    "Perfection is achieved not when there's nothing more to add, but when there's nothing left to take away. — Antoine de Saint-Exupéry",
+    "Any software begins as code, becomes a product, and accumulates legacy. —Unknown",
+    "Software is eating the world. — Marc Andreessen",
+    "In the world of software, the best way to predict the future is to invent it. — Alan Kay",
+]
+
 def main():
     print("\n🔮 Welcome to the Mini Fortune Teller! 🔮\n")
     
@@ -62,12 +80,17 @@ def main():
             print("😂 Programmer Jokes:\n")
             for i, joke in enumerate(JOKES, 1):
                 print(f"  {i}. {joke}\n")
+        elif sys.argv[1] == "--quotes":
+            print("💬 Inspirational Quotes:\n")
+            for i, quote in enumerate(QUOTES, 1):
+                print(f"  {i}. {quote}\n")
         elif sys.argv[1] == "--help":
             print("Usage: python fortune.py [option]\n")
             print("Options:")
             print("  (no args)   - Get a random fortune")
             print("  --all       - See all fortunes")
             print("  --jokes     - Get a random programmer joke")
+            print("  --quotes    - Get an inspirational quote")
             print("  --help      - Show this help message\n")
         else:
             print(f"Unknown option: {sys.argv[1]}")
